@@ -515,7 +515,8 @@ func syncAdmission(boot, exit, byHand bool) (bool, string) {
 		}
 		return false, ""
 	}
-	if nil == Conf.GetUser() {
+	// gaoyiping 个人版：仅官方云端需要登录账号以获取 token，第三方存储不要求登录
+	if nil == Conf.GetUser() && conf.ProviderSiYuan == confSyncReadSnapshot.Provider {
 		return false, ""
 	}
 

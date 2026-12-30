@@ -1264,15 +1264,9 @@ func IsSubscriber() bool {
 }
 
 func IsPaidUser() bool {
-	if IsSubscriber() {
-		return true
-	}
-
-	u := Conf.GetUser()
-	if nil == u {
-		return false
-	}
-	return 1 == u.UserSiYuanOneTimePayStatus
+	// gaoyiping 个人版：无条件视为已购买「功能特性」，不要求登录，也不校验一次性付费或订阅状态。
+	// 仅影响第三方存储（S3/WebDAV/本地）等本地资格判断，官方云端服务仍由服务端校验订阅。
+	return true
 }
 
 const (

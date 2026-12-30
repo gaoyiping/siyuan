@@ -20,5 +20,6 @@ export const needSubscribe = (tip = window.siyuan.languages._kernel[29]) => {
  * 判断是否可以使用第三方同步
  */
 export const isPaidUser = () => {
-    return window.siyuan.user && (0 === window.siyuan.user.userSiYuanSubscriptionStatus || 1 === window.siyuan.user.userSiYuanOneTimePayStatus);
+    // gaoyiping 个人版：无条件视为已购买「功能特性」，不要求登录，与内核 model.IsPaidUser 保持一致
+    return true;
 };
